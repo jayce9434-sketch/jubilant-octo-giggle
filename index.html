@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>KodeAI · Roblox workspace</title>
+<meta name="theme-color" content="#101216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="word"><img src="mark.svg" alt="">Kode<span>AI</span></div>
+  <div class="separator"></div>
+  <button id="project" title="Project settings and backups"><i data-i="folder-open"></i><span id="title">Untitled project</span><i data-i="chevron-down"></i></button>
+  <div class="grow"></div>
+  <span id="saved"></span>
+  <button id="ai" class="green"><i data-i="cpu"></i><span id="model">Set up AI</span><i data-i="chevron-down"></i></button>
+  <button id="help" class="bare" aria-label="Help" title="Help"><i data-i="circle-help"></i></button>
+</header>
+<nav id="mobile"><button id="showChat">Chat</button><button id="showWork">Workspace</button></nav>
+<main>
+  <section id="chat">
+    <div class="bar"><i data-i="message-square"></i><b>Assistant</b><div class="grow"></div>
+      <button id="history" title="Chat history" class="bare" aria-label="Chat history"><i data-i="history"></i></button>
+      <button id="fresh" title="New chat" class="bare" aria-label="New chat"><i data-i="plus"></i></button>
+    </div>
+    <div id="feed">
+      <div id="welcome">
+        <div class="eyebrow"><span class="signal"></span> ROBLOX WORKSPACE</div>
+        <h1>What are we<br>building<span> today?</span></h1>
+        <p id="intro">Start with a built-in tool or set up a local AI model for custom requests.</p>
+        <div id="quick">
+          <button data-demo="0"><i data-i="code-xml"></i><span><b>Script a sliding door</b><small>ProximityPrompt and TweenService</small></span><i data-i="arrow-up-right"></i></button>
+          <button data-demo="1"><i data-i="panels-top-left"></i><span><b>Design a health bar</b><small>Animated HUD for desktop and touch</small></span><i data-i="arrow-up-right"></i></button>
+          <button data-demo="mesh"><i data-i="box"></i><span><b>Model a lunar scout</b><small>Detailed UFO with glowing trim</small></span><i data-i="arrow-up-right"></i></button>
+        </div>
+      </div>
+      <div id="messages" role="log"></div>
+    </div>
+    <div id="composer">
+      <div id="attached" hidden></div>
+      <textarea id="prompt" autocapitalize="sentences" placeholder="Ask KodeAI to build something..." rows="2" aria-label="Message KodeAI"></textarea>
+      <div class="row">
+        <button id="attach" class="bare" title="Open a Luau file" aria-label="Open a Luau file"><i data-i="paperclip"></i></button>
+        <label class="select"><select id="mode" aria-label="Response mode"><option value="auto">Auto</option><option value="code">Luau</option><option value="mesh">Mesh</option><option value="ask">Ask AI</option></select><i data-i="chevron-down"></i></label>
+        <button id="tools" title="All starter tools"><i data-i="grid-2x2"></i>Tools</button>
+        <div class="grow"></div>
+        <button id="send" class="primary" aria-label="Send"><i data-i="arrow-up"></i></button>
+      </div>
+    </div>
+    <div class="foot" id="hint">Built-in tools ready <span>·</span> No model loaded</div>
+  </section>
+  <section id="bench">
+    <div class="bar tabs">
+      <button data-tab="mesh"><i data-i="box"></i>Mesh lab</button>
+      <button data-tab="code"><i data-i="code-xml"></i>Luau</button>
+      <button data-tab="checks"><i data-i="list-checks"></i>Checks<span id="statusDot"></span></button>
+      <div class="grow"></div><button class="bare" id="wide" aria-label="Expand workspace" title="Expand workspace"><i data-i="maximize-2"></i></button>
+    </div>
+    <div class="page" id="mesh">
+      <div id="stage">
+        <div class="floor"></div><div class="shadow"></div>
+        <canvas id="modelView" aria-label="3D mesh. Drag to rotate, pinch or scroll to zoom."></canvas>
+        <div class="gpuError" hidden>WebGL 2 is unavailable. GLB export still works.</div>
+        <div id="meshLabel"><span id="kindName"></span><small id="stats"></small></div>
+        <div id="viewButtons">
+          <button class="bare" id="wire" title="Wireframe" aria-label="Wireframe"><i data-i="boxes"></i></button>
+          <button class="bare" id="reset" title="Reset camera" aria-label="Reset camera"><i data-i="scan"></i></button>
+          <button class="bare" id="snap" title="Save preview PNG" aria-label="Save preview PNG"><i data-i="camera"></i></button>
+        </div>
+        <div class="guide"><i data-i="move-3d"></i>Drag to rotate <span>·</span> Pinch or scroll to zoom</div>
+      </div>
+      <div class="controls">
+        <div class="line"><b>Mesh settings</b><div class="grow"></div><button id="revert" class="text"><i data-i="undo-2"></i>Undo</button></div>
+        <div class="settings">
+          <label>Model<div class="select"><select id="preset" aria-label="Model"></select><i data-i="chevron-down"></i></div></label>
+          <label>Detail<div class="select"><select id="detail"><option value="0">Low</option><option value="1">Balanced</option><option value="2">High</option></select><i data-i="chevron-down"></i></div></label>
+          <label>Body<div class="swatch"><input id="color" type="color"><span></span></div></label>
+          <label>Accent<div class="swatch"><input id="accent" type="color"><span></span></div></label>
+        </div>
+        <div class="line actions"><button id="editmesh"><i data-i="sliders-horizontal"></i>Advanced</button><div class="grow"></div><button id="export" class="primary"><i data-i="download"></i>Export GLB</button></div>
+      </div>
+    </div>
+    <div class="page" id="code" hidden>
+      <div class="line filebar"><label class="select"><select aria-label="Scripts" id="files"></select><i data-i="chevron-down"></i></label><div class="grow"></div>
+        <button class="bare" id="newfile" aria-label="New script" title="New script"><i data-i="file-plus-2"></i></button>
+        <button class="bare" id="copy" aria-label="Copy code" title="Copy code"><i data-i="copy"></i></button>
+        <button class="bare" id="download" aria-label="Download script" title="Download script"><i data-i="download"></i></button>
+        <button class="bare" id="fileMenu" aria-label="Script settings" title="Script settings"><i data-i="ellipsis"></i></button>
+      </div>
+      <div class="editor"><pre id="numbers"></pre><pre id="highlight" aria-hidden="true"></pre><textarea id="source" aria-label="Luau source" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div>
+      <div id="runbar" class="line">
+        <button id="previewUI" class="text" hidden><i data-i="panels-top-left"></i>Preview</button><button id="linkScript" class="text"><i data-i="paperclip"></i>Use in chat</button><div class="grow"></div>
+        <button id="run"><i data-i="play"></i>Run</button><button class="primary" id="check"><i data-i="check"></i>Check</button>
+      </div>
+    </div>
+    <div class="page" id="checks" hidden>
+      <div class="line filebar"><b>Test results</b><div class="grow"></div><button class="primary" id="all"><i data-i="refresh-cw"></i>Check all</button></div>
+      <div id="results"></div>
+    </div>
+  </section>
+</main>
+<input type="file" hidden id="upload" accept=".lua,.luau,.txt" multiple>
+<input type="file" hidden id="restore" accept=".json">
+<input type="file" hidden id="gguf" accept=".gguf">
+<dialog><div class="line"><h2></h2><div class="grow"></div><button class="bare" id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="main.js"></script>
+</body></html>
